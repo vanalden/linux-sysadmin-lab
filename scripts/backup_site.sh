@@ -1,19 +1,19 @@
 #!/bin/bash
 
-# 1. Definir les variables (la date du jours et les dossiers)
+# 1. Define variables (current timestamp and directories)
 DATE=$(date +%Y-%m-%d_%H-%M)
 SOURCE="/var/www/html"
 DESTINATION="$HOME/backups"
 
-# 2. Creer le dossier de sauvegarde sil nexiste pas
+# 2. Create the backup directory if it does not exist
 mkdir -p "$DESTINATION"
 
-# 3. Compresser le site web dans une archive datee
+# 3. Compress the website into a timestamped archive
 tar -czf "$DESTINATION/site_$DATE.tar.gz" "$SOURCE"
 
-# 4. Verifier si la commande a reussi ($? vaut 0 si tout est OK)
+# 4. Check if the backup succeeded ($? equals 0 if OK)
 if [ $? -eq 0 ]; then
-    echo "[$DATE] Sauvagarde reussie : site_$DATE.tar.gz"
+    echo "[$DATE] Backup successful: site_$DATE.tar.gz"
 else
-    echo "[$DATE] ERREUR lors du sauvegarde !"
+    echo "[$DATE] ERROR during backup!"
 fi
