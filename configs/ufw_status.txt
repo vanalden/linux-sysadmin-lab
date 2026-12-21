@@ -1,13 +1,12 @@
-[sudo: authenticate] Password: 
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
 
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp (Nginx HTTP)        ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (Nginx HTTP (v6))   ALLOW IN    Anywhere (v6)             
 
-
-
-
-
-
-sudo: Authentication failed, try again.
-[sudo: authenticate] Password: 
-sudo: Authentication failed, try again.
-[sudo: authenticate] Password: 
-sudo: maximum 3 incorrect authentication attempts
